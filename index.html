@@ -1177,25 +1177,54 @@
       }
       
       // ========================================
-      // Media component: video hover play
+      // Media component: autoplay videos at 2x while on screen
       // ========================================
-      function initMediaHover() {
-        const mediaContainers = document.querySelectorAll('.pub-media[data-media-type="video"]');
-        
-        mediaContainers.forEach(function(container) {
-          const video = container.querySelector('video');
-          if (!video) return;
-          
-          container.addEventListener('mouseenter', function() {
-            if (window.matchMedia('(hover: hover)').matches) {
-              video.play();
+      function initMediaAutoplay() {
+        const videos = document.querySelectorAll('.pub-media[data-media-type="video"] video');
+        const visible = new Set();
+        const SPEED = 2;
+
+        function play(video) {
+          const p = video.play();
+          if (p && p.catch) p.catch(function() {});
+        }
+
+        videos.forEach(function(video) {
+          video.muted = true;
+          video.defaultPlaybackRate = SPEED;
+          video.playbackRate = SPEED;
+          // Loading media resets playbackRate, so set it again once it loads
+          video.addEventListener('loadedmetadata', function() {
+            video.playbackRate = SPEED;
+          });
+        });
+
+        if (!('IntersectionObserver' in window)) {
+          videos.forEach(play);
+          return;
+        }
+
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              visible.add(entry.target);
+              play(entry.target);
+            } else {
+              visible.delete(entry.target);
+              entry.target.pause();
             }
           });
-          
-          container.addEventListener('mouseleave', function() {
-            video.pause();
-            video.currentTime = 0;
-          });
+        }, { threshold: 0.25 });
+
+        videos.forEach(function(video) {
+          observer.observe(video);
+        });
+
+        // If the browser blocked autoplay (e.g. Low Power Mode), start on first interaction
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function(type) {
+          document.addEventListener(type, function() {
+            visible.forEach(play);
+          }, { once: true, passive: true });
         });
       }
       
@@ -1262,7 +1291,7 @@
       document.addEventListener('DOMContentLoaded', function() {
         initReveal();
         initTimelineDots();
-        initMediaHover();
+        initMediaAutoplay();
         initParallax();
         initActiveNavLink();
       });
