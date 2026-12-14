@@ -382,6 +382,48 @@
           </div>
         </article>
 
+        <!-- PokeBot -->
+        <article class="pub-card reveal">
+          <div class="pub-media" data-media-type="video">
+            <video
+              src="./assets/video/pokebot.mp4"
+              poster="./assets/img/jpg/pokebot_poster.jpg"
+              autoplay muted loop playsinline preload="metadata"
+              data-speed="1"
+              aria-label="A force probe pokes a keyboard and the keyboard slides"
+            ></video>
+          </div>
+          <div class="pub-content">
+            <div class="pub-tags">
+              <span class="pub-tag accepted">CoRL 2026</span>
+              <span class="pub-tag">Late Breaking</span>
+            </div>
+            <h3 class="pub-title">PokeBot: Physics-Ready Digital Twins from a Phone and a Poke</h3>
+            <p class="pub-authors"><a href="https://yuzecai.com/" target="_blank" rel="noopener">Yuze Cai</a>, <a href="https://zehaowen.com/" target="_blank" rel="noopener">Zehao Wen</a>, <a href="https://www.linkedin.com/in/justinely316/" target="_blank" rel="noopener">Justin Ely</a>, <a href="https://48tuhin-jpg.github.io/" target="_blank" rel="noopener">Tuhin Basu</a>, <strong>Yash Jangir</strong>, <a href="https://homangab.github.io/" target="_blank" rel="noopener">Homanga Bharadhwaj</a></p>
+            <p class="pub-venue">Conference on Robot Learning (CoRL), Late Breaking Results, 2026</p>
+            <div class="pub-links">
+              <a href="https://poke-it-bot.github.io/" target="_blank" rel="noopener" class="pub-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                Project
+              </a>
+              <a href="https://poke-it-bot.github.io/files/paper/PokeBot.pdf" target="_blank" rel="noopener" class="pub-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Paper
+              </a>
+              <a href="https://github.com/curryabalone/PokeBot-Code" target="_blank" rel="noopener" class="pub-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/>
+                </svg>
+                Code
+              </a>
+            </div>
+          </div>
+        </article>
+
         <!-- Lost in Reconstruction (SALT) -->
         <article class="pub-card reveal">
           <div class="pub-media pub-media-contain" data-media-type="image">
@@ -440,6 +482,42 @@
                 arXiv
               </a>
               <a href="https://openreview.net/forum?id=OutljIofvS" target="_blank" rel="noopener" class="pub-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 12h8M12 8v8"/>
+                </svg>
+                OpenReview
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PGOC -->
+        <article class="pub-card reveal">
+          <div class="pub-media" data-media-type="video">
+            <video
+              src="./assets/video/pgoc.mp4"
+              poster="./assets/img/jpg/pgoc_poster.jpg"
+              autoplay muted loop playsinline preload="metadata"
+              aria-label="PGOC playing Craftax until it enters the Gnomish Mines"
+            ></video>
+          </div>
+          <div class="pub-content">
+            <div class="pub-tags">
+              <span class="pub-tag accepted">NeurIPS 2026 Workshop</span>
+              <span class="pub-tag">Accepted</span>
+            </div>
+            <h3 class="pub-title">PGOC: Planning Guided Option Critic</h3>
+            <p class="pub-authors"><a href="https://renos.github.io/" target="_blank" rel="noopener">Renos Zabounidis</a>, Roy Siegelmann, <strong>Yash Jangir</strong>, <a href="https://simonstepputtis.com/" target="_blank" rel="noopener">Simon Stepputtis</a>, <a href="https://www.cs.cmu.edu/~sycara/" target="_blank" rel="noopener">Katia P. Sycara</a></p>
+            <p class="pub-venue">NeurIPS 2026 Workshop on Neuro-Symbolic Embodied Intelligence (NEmo)</p>
+            <div class="pub-links">
+              <a href="https://renos.github.io/pgoc/" target="_blank" rel="noopener" class="pub-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                Project
+              </a>
+              <a href="https://openreview.net/forum?id=gjDhOi9byl" target="_blank" rel="noopener" class="pub-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="9"/>
                   <path d="M8 12h8M12 8v8"/>
@@ -1190,12 +1268,14 @@
         }
 
         videos.forEach(function(video) {
+          // data-speed on a <video> overrides the default (e.g. short clips at 1x)
+          const speed = parseFloat(video.dataset.speed) || SPEED;
           video.muted = true;
-          video.defaultPlaybackRate = SPEED;
-          video.playbackRate = SPEED;
+          video.defaultPlaybackRate = speed;
+          video.playbackRate = speed;
           // Loading media resets playbackRate, so set it again once it loads
           video.addEventListener('loadedmetadata', function() {
-            video.playbackRate = SPEED;
+            video.playbackRate = speed;
           });
         });
 
